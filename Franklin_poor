@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ÉPARGNE INTELLIGENTE - Franklin Poor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html, body {
+            height: 100%;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #000 0%, #1a1a1a 50%, #000 100%);
+            color: white;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .cover {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #000 0%, #1a1a1a 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border: 4px solid #D4AF37;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cover::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        
+        .cover-content {
+            z-index: 2;
+            position: relative;
+        }
+        
+        .cover-icon {
+            font-size: 120px;
+            margin-bottom: 30px;
+            color: #FF8C00;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .cover-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(48px, 8vw, 72px);
+            font-weight: 900;
+            color: #D4AF37;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            text-shadow: 3px 3px 6px rgba(212, 175, 55, 0.3);
+            letter-spacing: 3px;
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .cover-subtitle {
+            font-size: clamp(24px, 4vw, 32px);
+            color: #FF8C00;
+            font-weight: 700;
+            margin-bottom: 50px;
+            padding: 20px 40px;
+            background: rgba(255, 140, 0, 0.1);
+            border: 2px solid #FF8C00;
+            border-radius: 10px;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+        
+        .cover-author {
+            font-size: 24px;
+            color: #D4AF37;
+            font-weight: 600;
+            letter-spacing: 2px;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+        
+        .section {
+            background: rgba(26, 26, 26, 0.8);
+            border: 2px solid #D4AF37;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 40px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+        }
+        
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(36px, 6vw, 48px);
+            color: #D4AF37;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(28px, 5vw, 36px);
+            color: #FF8C00;
+            margin-bottom: 20px;
+            margin-top: 30px;
+            position: relative;
+            padding-left: 20px;
+        }
+        
+        h2::before {
+            content: '💰';
+            position: absolute;
+            left: -10px;
+            top: 0;
+        }
+        
+        h3 {
+            font-size: clamp(20px, 3vw, 24px);
+            color: #D4AF37;
+            margin-bottom: 15px;
+            margin-top: 25px;
+        }
+        
+        p {
+            font-size: 16px;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+        
+        .stat-box {
+            background: linear-gradient(135deg, rgba(255, 0, 0, 0.2) 0%, rgba(255, 0, 0, 0.1) 100%);
+            border: 3px solid #ff0000;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 15px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-box:hover {
+            transform: scale(1.02);
+        }
+        
+        .stat-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 0, 0, 0.1), transparent);
+            animation: shimmer 3s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+        
+        .stat-number {
+            font-size: clamp(48px, 8vw, 64px);
+            font-weight: 900;
+            color: #ff0000;
+            font-family: 'Playfair Display', serif;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(212, 175, 55, 0.05) 100%);
+            border-left: 5px solid #D4AF37;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .highlight-box:hover {
+            background: rgba(212, 175, 55, 0.15);
+            transform: translateX(10px);
+        }
+        
+        .orange-box {
+            background: linear-gradient(135deg, rgba(255, 140, 0, 0.1) 0%, rgba(255, 140, 0, 0.05) 100%);
+            border: 2px solid #FF8C00;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .orange-box:hover {
+            background: rgba(255, 140, 0, 0.15);
+            box-shadow: 0 5px 20px rgba(255, 140, 0, 0.2);
+        }
+        
+        .checklist {
+            list-style: none;
+            padding: 20px;
+        }
+        
+        .checklist li {
+            padding: 12px 0;
+            padding-left: 35px;
+            position: relative;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .checklist li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #D4AF37;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        .checklist li:hover {
+            color: #FF8C00;
+            transform: translateX(10px);
+        }
+        
+        .interactive-calculator {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(255, 140, 0, 0.1) 100%);
+            border: 2px solid #D4AF37;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+        
+        .calculator-input {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .input-group label {
+            color: #D4AF37;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .input-group input {
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid #FF8C00;
+            border-radius: 8px;
+            padding: 12px;
+            color: white;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+        
+        .input-group input:focus {
+            outline: none;
+            border-color: #D4AF37;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+        
+        .calculate-btn {
+            background: linear-gradient(135deg, #D4AF37 0%, #FF8C00 100%);
+            border: none;
+            border-radius: 10px;
+            padding: 15px 30px;
+            color: black;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .calculate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+        
+        .result-display {
+            background: rgba(0, 0, 0, 0.7);
+            border: 2px solid #D4AF37;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            text-align: center;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .result-text {
+            font-size: 18px;
+            color: #D4AF37;
+            font-weight: 600;
+        }
+        
+        .progress-bar {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 10px;
+            height: 20px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            background: linear-gradient(90deg, #D4AF37 0%, #FF8C00 100%);
+            height: 100%;
+            border-radius: 10px;
+            transition: width 1s ease;
+            width: 0%;
+        }
+        
+        .tip-card {
+            background: linear-gradient(135deg, rgba(255, 140, 0, 0.1) 0%, rgba(212, 175, 55, 0.1) 100%);
+            border: 2px solid #FF8C00;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .tip-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 140, 0, 0.2);
+        }
+        
+        .tip-card::before {
+            content: '💡';
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            background: #000;
+            padding: 5px 10px;
+            border-radius: 50%;
+            font-size: 20px;
+        }
+        
+        .navigation {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .nav-btn {
+            background: rgba(212, 175, 55, 0.9);
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            color: black;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .nav-btn:hover {
+            background: #D4AF37;
+            transform: scale(1.1);
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .section {
+                padding: 20px;
+            }
+            
+            .calculator-input {
+                gap: 10px;
+            }
+            
+            .navigation {
+                position: relative;
+                top: auto;
+                right: auto;
+                justify-content: center;
+                margin: 20px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="navigation">
+        <button class="nav-btn" onclick="scrollToTop()" title="Haut de page">↑</button>
+        <button class="nav-btn" onclick="scrollToSection('calculator')" title="Calculateur">🧮</button>
+    </div>
+
+    <div class="container">
+        <!-- Page de couverture -->
+        <div class="cover">
+            <div class="cover-content">
+                <div class="cover-icon">💰</div>
+                <h1 class="cover-title">Épargne<br>Intelligente</h1>
+                <div class="cover-subtitle">Votre Guide Vers la Liberté Financière</div>
+                <div class="cover-author">Par Franklin Poor</div>
+            </div>
+        </div>
+
+        <!-- Section Introduction -->
+        <div class="section">
+            <h1>🎯 Pourquoi l'Épargne Intelligente ?</h1>
+            
+            <div class="stat-box">
+                <div class="stat-number">78%</div>
+                <p><strong>des Français n'ont pas d'épargne de précaution suffisante</strong></p>
+                <p>Ne faites pas partie de cette statistique alarmante !</p>
+            </div>
+
+            <div class="highlight-box">
+                <h3>🚨 La Réalité Choquante</h3>
+                <p>La majorité des gens vivent de salaire en salaire, sans réelle stratégie d'épargne. Ils pensent qu'épargner, c'est simplement mettre de l'argent de côté "quand c'est possible".</p>
+                <p><strong>C'est FAUX !</strong> L'épargne intelligente, c'est une science exacte avec des règles précises.</p>
+            </div>
+
+            <div class="orange-box">
+                <h3>💡 Ce que vous allez découvrir</h3>
+                <ul class="checklist">
+                    <li>Les 3 piliers fondamentaux de l'épargne intelligente</li>
+                    <li>Comment épargner même avec un petit salaire</li>
+                    <li>Les erreurs fatales qui détruisent votre épargne</li>
+                    <li>La méthode des 50/30/20 optimisée</li>
+                    <li>Comment automatiser votre enrichissement</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Section Calculateur Interactif -->
+        <div class="section" id="calculator">
+            <h1>🧮 Calculateur d'Épargne Intelligente</h1>
+            
+            <div class="interactive-calculator">
+                <h3>Découvrez votre potentiel d'épargne</h3>
+                
+                <div class="calculator-input">
+                    <div class="input-group">
+                        <label for="salary">Salaire mensuel net (€)</label>
+                        <input type="number" id="salary" placeholder="Ex: 2500" min="0">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="expenses">Charges fixes mensuelles (€)</label>
+                        <input type="number" id="expenses" placeholder="Ex: 1200" min="0">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="years">Durée d'épargne (années)</label>
+                        <input type="number" id="years" placeholder="Ex: 10" min="1" max="50">
+                    </div>
+                </div>
+                
+                <button class="calculate-btn" onclick="calculateSavings()">Calculer Mon Potentiel</button>
+                
+                <div class="result-display" id="result">
+                    <div class="result-text">Entrez vos informations pour découvrir votre potentiel d'épargne</div>
+                </div>
+                
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressBar"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section Méthodes -->
+        <div class="section">
+            <h1>🎯 Les 3 Piliers de l'Épargne Intelligente</h1>
+
+            <div class="tip-card">
+                <h2>1. L'Automatisation Totale</h2>
+                <p>Oubliez la volonté ! Mettez en place des virements automatiques le jour de votre salaire. Votre cerveau ne doit même pas avoir le temps de "décider" d'épargner.</p>
+                <div class="highlight-box">
+                    <strong>Action immédiate :</strong> Programmez dès aujourd'hui un virement automatique de 10% de votre salaire vers un compte épargne séparé.
+                </div>
+            </div>
+
+            <div class="tip-card">
+                <h2>2. La Règle des 50/30/20 Optimisée</h2>
+                <p>Répartissez votre budget intelligemment :</p>
+                <ul class="checklist">
+                    <li><strong>50% maximum</strong> pour les besoins essentiels</li>
+                    <li><strong>30% maximum</strong> pour les envies et loisirs</li>
+                    <li><strong>20% minimum</strong> pour l'épargne et les investissements</li>
+                </ul>
+                <div class="orange-box">
+                    <strong>Astuce de pro :</strong> Si vous gagnez moins de 2000€/mois, commencez par 15% d'épargne et augmentez de 1% chaque mois.
+                </div>
+            </div>
+
+            <div class="tip-card">
+                <h2>3. La Diversification Intelligente</h2>
+                <p>Ne mettez pas tous vos œufs dans le même panier :</p>
+                <ul class="checklist">
+                    <li><strong>Épargne de précaution :</strong> 3-6 mois de charges (Livret A)</li>
+                    <li><strong>Épargne projet :</strong> Objectifs à court/moyen terme (LDDS, CEL)</li>
+                    <li><strong>Épargne investissement :</strong> Long terme (PEA, Assurance-vie)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Section Erreurs à Éviter -->
+        <div class="section">
+            <h1>⚠️ Les 5 Erreurs Fatales à Éviter</h1>
+
+            <div class="stat-box">
+                <div class="stat-number">€12,847</div>
+                <p><strong>C'est ce que vous perdez en moyenne sur 10 ans</strong></p>
+                <p>en commettant ces erreurs d'épargne !</p>
+            </div>
+
+            <div class="orange-box">
+                <h3>❌ Erreur #1 : Épargner "ce qui reste"</h3>
+                <p>Si vous attendez la fin du mois pour épargner, vous n'épargnerez JAMAIS. L'argent disponible trouve toujours un moyen de se dépenser.</p>
+                <div class="highlight-box">
+                    <strong>Solution :</strong> Épargnez en PREMIER, dès réception de votre salaire.
+                </div>
+            </div>
+
+            <div class="orange-box">
+                <h3>❌ Erreur #2 : Garder tout sur le Livret A</h3>
+                <p>Avec l'inflation, votre argent PERD de la valeur chaque année sur un livret à 3%.</p>
+                <div class="highlight-box">
+                    <strong>Solution :</strong> Diversifiez : Livret A pour l'urgence, investissements pour le long terme.
+                </div>
+            </div>
+
+            <div class="orange-box">
+                <h3>❌ Erreur #3 : Ne pas avoir d'objectifs précis</h3>
+                <p>"Épargner pour épargner" ne motive personne. Sans objectif clair, vous abandonnerez.</p>
+                <div class="highlight-box">
+                    <strong>Solution :</strong> Définissez des objectifs SMART : Spécifiques, Mesurables, Atteignables, Réalistes, Temporels.
+                </div>
+            </div>
+
+            <div class="orange-box">
+                <h3>❌ Erreur #4 : Puiser dans son épargne régulièrement</h3>
+                <p>Votre épargne n'est PAS un compte courant bis. Chaque prélèvement détruit vos efforts.</p>
+                <div class="highlight-box">
+                    <strong>Solution :</strong> Séparez physiquement vos comptes. Épargne = intouchable sauf vraie urgence.
+                </div>
+            </div>
+
+            <div class="orange-box">
+                <h3>❌ Erreur #5 : Attendre "le bon moment"</h3>
+                <p>"Je commencerai à épargner quand je gagnerai plus" = JAMAIS. Le temps est votre meilleur allié.</p>
+                <div class="highlight-box">
+                    <strong>Solution :</strong> Commencez MAINTENANT, même avec 50€/mois. L'habitude est plus importante que le montant.
+                </div>
+            </div>
+        </div>
+
+        <!-- Section Plan d'Action -->
+        <div class="section">
+            <h1>🚀 Votre Plan d'Action en 7 Étapes</h1>
+
+            <div class="tip-card">
+                <h3>📋 Checklist de Démarrage Immédiat</h3>
+                <ul class="checklist">
+                    <li>Calculez vos revenus et charges exactes</li>
+                    <li>Ouvrez un compte épargne séparé</li>
+                    <li>Programmez un virement automatique</li>
+                    <li>Définissez 3 objectifs d'épargne précis</li>
+                    <li>Téléchargez une app de suivi budgétaire</li>
+                    <li>Réduisez 3 dépenses inutiles identifiées</li>
+                    <li>Planifiez une révision mensuelle de vos finances</li>
+                </ul>
+            </div>
+
+            <div class="highlight-box">
+                <h3>🎯 Votre Défi 30 Jours</h3>
+                <p>Pendant 30 jours, appliquez la règle des 50/30/20 à la lettre. Notez chaque dépense, respectez vos virements automatiques, et observez la différence.</p>
+                <p><strong>Résultat garanti :</strong> Vous aurez créé l'habitude la plus profitable de votre vie !</p>
+            </div>
+        </div>
+
+        <!-- Section Conclusion -->
+        <div class="section">
+            <h1>🏆 Votre Nouvelle Vie Financière Commence Maintenant</h1>
+            
+            <div class="stat-box">
+                <div class="stat-number">€50,000+</div>
+                <p><strong>C'est votre potentiel d'épargne sur 10 ans</strong></p>
+                <p>avec seulement 200€/mois bien investis !</p>
+            </div>
+
+            <div class="orange-box">
+                <h3>🎉 Félicitations !</h3>
+                <p>Vous avez maintenant toutes les clés pour transformer votre relation à l'argent. L'épargne intelligente n'est plus un mystère pour vous.</p>
+                
+                <div class="highlight-box">
+                    <h3>💪 Votre Engagement</h3>
+                    <p>Prenez 5 minutes MAINTENANT pour :</p>
+                    <ul class="checklist">
+                        <li>Programmer votre premier virement automatique</li>
+                        <li>Noter vos 3 objectifs d'épargne</li>
+                        <li>Partager ce guide avec une personne qui en a besoin</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="tip-card">
+                <h3>📞 Besoin d'Aide ?</h3>
+                <p>L'épargne intelligente est un marathon, pas un sprint. Restez motivé, soyez patient, et rappelez-vous : chaque euro épargné aujourd'hui travaille pour votre liberté de demain.</p>
+                <p><strong>Votre futur vous remerciera !</strong></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function calculateSavings() {
+            const salary = parseFloat(document.getElementById('salary').value) || 0;
+            const expenses = parseFloat(document.getElementById('expenses').value) || 0;
+            const years = parseFloat(document.getElementById('years').value) || 0;
+            
+            if (salary <= 0 || expenses < 0 || years <= 0) {
+                document.getElementById('result').innerHTML = 
+                    '<div class="result-text" style="color: #ff0000;">Veuillez entrer des valeurs valides</div>';
+                return;
+            }
+            
+            if (expenses >= salary) {
+                document.getElementById('result').innerHTML = 
+                    '<div class="result-text" style="color: #ff0000;">Vos charges dépassent vos revenus. Il faut d\'abord réduire vos dépenses !</div>';
+                return;
+            }
+            
+            const availableIncome = salary - expenses;
+            const savingsRate20 = availableIncome * 0.20;
+            const savingsRate15 = availableIncome * 0.15;
+            const savingsRate10 = availableIncome * 0.10;
+            
+            const totalSavings20 = savingsRate20 * 12 * years;
+            const totalSavings15 = savingsRate15 * 12 * years;
+            const totalSavings10 = savingsRate10 * 12 * years;
+            
+            // Calcul avec intérêts composés (3% annuel)
+            const interestRate = 0.03;
+            const compoundSavings20 = savingsRate20 * 12 * (Math.pow(1 + interestRate, years) - 1) / interestRate;
+            
+            const progressPercentage = Math.min((availableIncome / salary) * 100, 100);
+            document.getElementById('progressBar').style.width = progressPercentage + '%';
+            
+            document.getElementById('result').innerHTML = `
+                <div class="result-text">
+                    <div style="margin-bottom: 15px;">
+                        <strong>💰 Votre potentiel d'épargne mensuel :</strong><br>
+                        • Recommandé (20%) : <span style="color: #D4AF37;">${savingsRate20.toFixed(0)}€/mois</span><br>
+                        • Modéré (15%) : <span style="color: #FF8C00;">${savingsRate15.toFixed(0)}€/mois</span><br>
+                        • Minimum (10%) : <span style="color: #ffffff;">${savingsRate10.toFixed(0)}€/mois</span>
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <strong>🎯 Sur ${years} ans avec 20% d'épargne :</strong><br>
+                        • Sans intérêts : <span style="color: #D4AF37;">${totalSavings20.toLocaleString()}€</span><br>
+                        • Avec intérêts (3%) : <span style="color: #D4AF37;">${compoundSavings20.toLocaleString()}€</span>
+                    </div>
+                    <div style="color: #FF8C00; font-weight: bold;">
+                        💡 Gain des intérêts composés : +${(compoundSavings20 - totalSavings20).toLocaleString()}€
+                    </div>
+                </div>
+            `;
+        }
+        
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Animation au scroll
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.section, .tip-card, .stat-box');
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        }
+        
+        // Initialisation des animations
+        document.addEventListener('DOMContentLoaded', function() {
+            const elements = document.querySelectorAll('.section, .tip-card, .stat-box');
+            elements.forEach(element => {
+                element.style.opacity = '0';
+                element.style.transform = 'translateY(30px)';
+                element.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            });
+            
+            animateOnScroll();
+        });
+        
+        window.addEventListener('scroll', animateOnScroll);
+        
+        // Effet de frappe pour les statistiques
+        function typeWriter(element, text, speed = 50) {
+            let i = 0;
+            element.innerHTML = '';
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            type();
+        }
+        
+        // Animation des chiffres au scroll
+        function animateNumbers() {
+            const statNumbers = document.querySelectorAll('.stat-number');
+            statNumbers.forEach(stat => {
+                const rect = stat.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                    const finalNumber = stat.textContent;
+                    if (!stat.classList.contains('animated')) {
+                        stat.classList.add('animated');
+                        animateCounter(stat, finalNumber);
+                    }
+                }
+            });
+        }
+        
+        function animateCounter(element, target) {
+            const isPercentage = target.includes('%');
+            const isEuro = target.includes('€');
+            const numericValue = parseInt(target.replace(/[^\d]/g, ''));
+            
+            let current = 0;
+            const increment = numericValue / 50;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= numericValue) {
+                    current = numericValue;
+                    clearInterval(timer);
+                }
+                
+                let displayValue = Math.floor(current).toLocaleString();
+                if (isPercentage) displayValue += '%';
+                if (isEuro) displayValue = '€' + displayValue;
+                
+                element.textContent = displayValue;
+            }, 30);
+        }
+        
+        window.addEventListener('scroll', animateNumbers);
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'994536c6d3d4a0fc',t:'MTc2MTQzMjAwOC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
